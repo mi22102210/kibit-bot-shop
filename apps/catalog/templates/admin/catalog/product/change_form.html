@@ -1,0 +1,12 @@
+{% extends "admin/change_form.html" %}
+{% load i18n static %}
+
+{% block extrahead %}
+{{ block.super }}
+<script>
+  window.CATEGORY_TYPES = {{ category_types_json|safe }};
+  window.SHOE_SIZES     = {{ shoe_sizes_json|safe }};
+  window.CLOTHES_SIZES  = {{ clothes_sizes_json|safe }};
+</script>
+<script src="{% static 'admin/js/product_variant_sizes.js' %}"></script>
+{% endblock %}
